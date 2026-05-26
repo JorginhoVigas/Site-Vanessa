@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vanessa &amp; Gregory • 19.09.2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Dancing+Script:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    /* ===== RESET & VARS ===== */
+    :root {
+      --gold: #c9a87c;
+      --gold-dark: #a8845a;
+      --gold-light: #f5ece2;
+      --rose: #d4a8b4;
+      --rose-dark: #b08090;
+      --bg: #fdf8f2;
+      --white: #ffffff;
+      --dark: #3a3028;
+      --muted: #7a6a5e;
+      --border: #e8d5c0;
+    }
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Lato', sans-serif; background: var(--bg); color: var(--dark); line-height: 1.6; overflow-x: hidden; }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; }
+
+    /* ===== NAVIGATION ===== */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      padding: 1.2rem 2.5rem;
+      display: flex; align-items: center; justify-content: space-between;
+      transition: all 0.4s ease;
+    }
+    nav.scrolled {
+      background: rgba(253,248,242,0.97);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 2px 25px rgba(0,0,0,0.08);
+      padding: 0.8rem 2.5rem;
+    }
+    .nav-logo {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.9rem;
+      color: var(--white);
+      transition: color 0.3s;
+    }
+    nav.scrolled .nav-logo { color: var(--gold-dark); }
+    .nav-links { display: flex; list-style: none; gap: 2.2rem; }
+    .nav-links a {
+      font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
+      color: rgba(255,255,255,0.9); transition: color 0.3s;
+    }
+    nav.scrolled .nav-links a { color: var(--dark); }
+    .nav-links a:hover { color: var(--gold) !important; }
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      cursor: pointer; background: none; border: none; padding: 5px;
+    }
+    .hamburger span {
+      display: block; width: 24px; height: 2px;
+      background: var(--white); transition: all 0.3s;
+    }
+    nav.scrolled .hamburger span { background: var(--dark); }
+
+    /* Mobile Menu */
+    .mobile-menu {
+      display: none; position: fixed; inset: 0; background: var(--dark);
+      z-index: 9998; flex-direction: column; align-items: center; justify-content: center; gap: 2rem;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-close {
+      position: absolute; top: 1.5rem; right: 1.5rem;
+      background: none; border: none; color: white; font-size: 2rem; cursor: pointer;
+    }
+    .mobile-menu a {
+      font-family: 'Cormorant Garamond', serif; font-size: 2rem;
+      color: rgba(255,255,255,0.85); letter-spacing: 0.1em; transition: color 0.2s;
+    }
+    .mobile-menu a:hover { color: var(--gold); }
+
+    /* ===== HERO ===== */
+    .hero {
+      height: 100vh; min-height: 700px; position: relative;
+      display: flex; align-items: center; justify-content: center; text-align: center;
+      background-image: url('https://images.unsplash.com/photo-1519741497674-611481863552?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+      background-size: cover; background-position: center; background-attachment: fixed;
+    }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to bottom, rgba(38,24,14,0.45) 0%, rgba(38,24,14,0.30) 50%, rgba(38,24,14,0.65) 100%);
+    }
+    .hero-content { position: relative; z-index: 1; color: var(--white); padding: 2rem; }
+    .hero-tag {
+      font-size: 0.72rem; letter-spacing: 0.5em; text-transform: uppercase;
+      opacity: 0.85; margin-bottom: 1.8rem;
+    }
+    .hero-names {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(3.5rem, 9vw, 7.5rem); font-weight: 600;
+      line-height: 1.05; text-shadow: 2px 4px 25px rgba(0,0,0,0.35);
+    }
+    .hero-amp { color: var(--gold); display: block; font-size: 0.6em; line-height: 1; }
+    .hero-date {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.1rem, 2.5vw, 1.7rem); font-weight: 300;
+      letter-spacing: 0.4em; margin: 1.5rem 0 2.5rem; opacity: 0.95;
+    }
+    .hero-line { width: 70px; height: 1px; background: var(--gold); margin: 0 auto 2.5rem; }
+    .hero-btn {
+      display: inline-block; padding: 0.9rem 2.8rem;
+      border: 1px solid rgba(255,255,255,0.75); color: var(--white);
+      font-size: 0.72rem; letter-spacing: 0.25em; text-transform: uppercase;
+      transition: all 0.3s;
+    }
+    .hero-btn:hover { background: rgba(255,255,255,0.12); border-color: var(--gold); }
+    .hero-scroll {
+      position: absolute; bottom: 2.2rem; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 0.4rem;
+      color: rgba(255,255,255,0.6); font-size: 0.65rem; letter-spacing: 0.25em;
+      text-transform: uppercase; animation: bounce 2.5s ease-in-out infinite;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(8px); }
+    }
+    .arrow-down { width: 0; height: 0; border-left: 6px solid transparent; border-right: 6px solid transparent; border-top: 6px solid rgba(255,255,255,0.5); }
+
+    /* ===== COUNTDOWN ===== */
+    .countdown-wrap {
+      background: var(--dark); padding: 3.5rem 2rem; text-align: center;
+    }
+    .countdown-tag {
+      font-size: 0.68rem; letter-spacing: 0.45em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 1.8rem;
+    }
+    .countdown-grid {
+      display: flex; justify-content: center; align-items: flex-start;
+      gap: 1.5rem; flex-wrap: wrap;
+    }
+    .citem { text-align: center; min-width: 70px; }
+    .cnum {
+      font-family: 'Cormorant Garamond', serif; font-size: clamp(2.8rem, 5vw, 4rem);
+      font-weight: 300; color: var(--white); line-height: 1; display: block;
+    }
+    .clabel {
+      font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: rgba(255,255,255,0.4); margin-top: 0.3rem;
+    }
+    .csep {
+      font-family: 'Cormorant Garamond', serif; font-size: 3rem;
+      color: var(--gold); opacity: 0.4; padding-top: 0.3rem;
+    }
+
+    /* ===== SECTION COMMONS ===== */
+    .section { padding: 5.5rem 2rem; }
+    .section-bg-light { background: var(--bg); }
+    .section-bg-cream { background: var(--gold-light); }
+    .stag {
+      font-size: 0.68rem; letter-spacing: 0.45em; text-transform: uppercase;
+      color: var(--gold-dark); display: block; text-align: center; margin-bottom: 0.4rem;
+    }
+    .stitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3rem); font-weight: 300;
+      text-align: center; color: var(--dark);
+    }
+    .sscript {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(1.4rem, 2.5vw, 1.9rem);
+      color: var(--gold-dark); text-align: center;
+    }
+    .sdivider {
+      width: 55px; height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+      margin: 1.4rem auto;
+    }
+    .sdesc {
+      text-align: center; max-width: 580px; margin: 0 auto;
+      color: var(--muted); font-weight: 300; font-size: 1.03rem; line-height: 1.85;
+    }
+
+    /* ===== NOSSA HISTÓRIA ===== */
+    .story-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 4rem; align-items: center;
+      max-width: 1050px; margin: 3.5rem auto 0;
+    }
+    .story-img-wrap { position: relative; }
+    .story-img-wrap img { width: 100%; height: 500px; object-fit: cover; }
+    .story-frame {
+      position: absolute; top: -14px; left: -14px; right: 14px; bottom: 14px;
+      border: 1px solid var(--gold); z-index: -1;
+    }
+    .story-text h3 {
+      font-family: 'Dancing Script', cursive; font-size: 2.4rem;
+      color: var(--gold-dark); margin-bottom: 1rem;
+    }
+    .story-text p {
+      color: var(--muted); font-size: 1rem; line-height: 1.9;
+      margin-bottom: 1.1rem; font-weight: 300;
+    }
+    .story-sig {
+      font-family: 'Dancing Script', cursive; font-size: 1.9rem;
+      color: var(--gold-dark); margin-top: 1.5rem;
+    }
+
+    /* Timeline */
+    .timeline { max-width: 680px; margin: 4.5rem auto 0; position: relative; }
+    .timeline::before {
+      content: ''; position: absolute; left: 50%; transform: translateX(-50%);
+      top: 0; bottom: 0; width: 1px; background: var(--border);
+    }
+    .titem {
+      display: flex; justify-content: flex-end;
+      padding-right: calc(50% + 2.2rem);
+      margin-bottom: 3rem; position: relative;
+    }
+    .titem:nth-child(even) {
+      justify-content: flex-start; padding-right: 0;
+      padding-left: calc(50% + 2.2rem);
+    }
+    .tdot {
+      position: absolute; left: 50%; transform: translateX(-50%);
+      top: 0.6rem; width: 11px; height: 11px; border-radius: 50%;
+      background: var(--gold); border: 2px solid var(--bg);
+      box-shadow: 0 0 0 2px var(--gold);
+    }
+    .tcontent {
+      background: var(--white); padding: 1.2rem 1.5rem;
+      border: 1px solid var(--border); text-align: right; max-width: 270px;
+    }
+    .titem:nth-child(even) .tcontent { text-align: left; }
+    .tyear {
+      font-family: 'Dancing Script', cursive; font-size: 1.25rem;
+      color: var(--gold-dark); margin-bottom: 0.2rem;
+    }
+    .tdesc { font-size: 0.88rem; color: var(--muted); font-weight: 300; line-height: 1.5; }
+
+    /* ===== DETALHES ===== */
+    .details-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 2rem; max-width: 880px; margin: 3.5rem auto 0;
+    }
+    .dcard {
+      background: var(--white); padding: 2.5rem 2rem; text-align: center;
+      border: 1px solid var(--border); position: relative;
+    }
+    .dcard::after {
+      content: ''; position: absolute; top: 8px; left: 8px; right: -8px; bottom: -8px;
+      border: 1px solid var(--gold); z-index: -1;
+    }
+    .dicon { font-size: 2rem; margin-bottom: 1rem; }
+    .dtype {
+      font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase;
+      color: var(--gold-dark); margin-bottom: 0.5rem;
+    }
+    .dtitle {
+      font-family: 'Cormorant Garamond', serif; font-size: 1.6rem;
+      color: var(--dark); margin-bottom: 1rem; font-weight: 400;
+    }
+    .dinfo p { color: var(--muted); font-size: 0.93rem; font-weight: 300; line-height: 1.8; }
+    .dinfo strong { color: var(--dark); font-weight: 600; }
+    .dlink {
+      display: inline-block; margin-top: 1.2rem; color: var(--gold-dark);
+      font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
+      border-bottom: 1px solid var(--gold); padding-bottom: 2px; transition: color 0.3s;
+    }
+    .dlink:hover { color: var(--gold); }
+
+    /* Dress Code */
+    .dress-box {
+      max-width: 680px; margin: 3rem auto 0; background: var(--white);
+      padding: 2.5rem; border: 1px solid var(--border); text-align: center;
+    }
+    .dress-title {
+      font-family: 'Cormorant Garamond', serif; font-size: 1.4rem;
+      color: var(--dark); margin-bottom: 1rem; font-weight: 400;
+    }
+    .swatches { display: flex; justify-content: center; gap: 0.8rem; margin: 1.2rem 0; }
+    .swatch {
+      width: 32px; height: 32px; border-radius: 50%;
+      border: 2px solid var(--white); box-shadow: 0 0 0 1px rgba(0,0,0,0.1);
+    }
+    .dress-note { font-size: 0.9rem; color: var(--muted); font-weight: 300; line-height: 1.8; }
+
+    /* ===== GALERIA ===== */
+    .gallery-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 0.7rem; max-width: 1200px; margin: 3.5rem auto 0;
+    }
+    .gitem { overflow: hidden; position: relative; cursor: pointer; }
+    .gitem.wide { grid-column: span 2; }
+    .gitem.tall { grid-row: span 2; }
+    .gitem img { width: 100%; height: 100%; min-height: 240px; object-fit: cover; transition: transform 0.5s ease; }
+    .gitem:hover img { transform: scale(1.06); }
+    .gitem-overlay {
+      position: absolute; inset: 0; background: rgba(38,24,14,0);
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.3s;
+    }
+    .gitem-overlay span { color: var(--white); font-size: 1.6rem; opacity: 0; transition: opacity 0.3s; }
+    .gitem:hover .gitem-overlay { background: rgba(38,24,14,0.28); }
+    .gitem:hover .gitem-overlay span { opacity: 1; }
+
+    /* Lightbox */
+    .lightbox {
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.95);
+      z-index: 9999; align-items: center; justify-content: center;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 90vw; max-height: 85vh; object-fit: contain; }
+    .lb-close {
+      position: absolute; top: 1.2rem; right: 1.5rem; background: none;
+      border: none; color: white; font-size: 2.2rem; cursor: pointer; opacity: 0.7; transition: opacity 0.2s;
+    }
+    .lb-close:hover { opacity: 1; }
+    .lb-nav {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      background: rgba(255,255,255,0.08); border: none; color: white;
+      font-size: 1.8rem; padding: 1rem 0.8rem; cursor: pointer; transition: background 0.2s;
+    }
+    .lb-nav:hover { background: rgba(255,255,255,0.18); }
+    .lb-prev { left: 1rem; }
+    .lb-next { right: 1rem; }
+
+    /* ===== LISTA DE PRESENTES ===== */
+    .gifts-filter {
+      display: flex; justify-content: center; gap: 0.8rem;
+      margin: 2.5rem 0 3rem; flex-wrap: wrap;
+    }
+    .fbtn {
+      padding: 0.5rem 1.4rem; border: 1px solid var(--border);
+      background: transparent; font-family: 'Lato', sans-serif;
+      font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase;
+      cursor: pointer; transition: all 0.3s; color: var(--muted);
+    }
+    .fbtn.active, .fbtn:hover { background: var(--gold); border-color: var(--gold); color: var(--white); }
+
+    .gifts-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 1.5rem; max-width: 1200px; margin: 0 auto;
+    }
+    .gcard {
+      background: var(--white); overflow: hidden; border: 1px solid var(--border);
+      transition: all 0.35s; position: relative;
+    }
+    .gcard:hover { transform: translateY(-5px); box-shadow: 0 18px 45px rgba(0,0,0,0.1); }
+    .gcard.gifted { opacity: 0.72; }
+    .gcard-badge {
+      position: absolute; top: 1rem; right: 1rem; z-index: 2;
+      background: #6aab75; color: white; font-size: 0.65rem;
+      letter-spacing: 0.1em; padding: 0.3rem 0.7rem; font-family: 'Lato', sans-serif;
+    }
+    .gcard-img { height: 195px; overflow: hidden; }
+    .gcard-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+    .gcard:hover .gcard-img img { transform: scale(1.05); }
+    .gcard-body { padding: 1.2rem 1.5rem 1.5rem; }
+    .gcard-cat {
+      font-size: 0.62rem; letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--gold-dark); margin-bottom: 0.3rem;
+    }
+    .gcard-name {
+      font-family: 'Cormorant Garamond', serif; font-size: 1.22rem;
+      font-weight: 400; color: var(--dark); margin-bottom: 0.3rem;
+    }
+    .gcard-desc { font-size: 0.83rem; color: var(--muted); font-weight: 300; margin-bottom: 1rem; line-height: 1.5; }
+    .gcard-foot { display: flex; align-items: center; justify-content: space-between; }
+    .gcard-price { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; color: var(--dark); }
+    .gcard-btn {
+      padding: 0.55rem 1.2rem; background: var(--gold); color: var(--white);
+      border: none; font-family: 'Lato', sans-serif; font-size: 0.7rem;
+      letter-spacing: 0.15em; text-transform: uppercase; cursor: pointer; transition: background 0.3s;
+    }
+    .gcard-btn:hover { background: var(--gold-dark); }
+    .gcard-btn:disabled { background: #c5bdb5; cursor: not-allowed; }
+
+    /* ===== PIX MODAL ===== */
+    .modal-overlay {
+      display: none; position: fixed; inset: 0;
+      background: rgba(0,0,0,0.72); z-index: 8000;
+      align-items: center; justify-content: center; padding: 1rem;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal {
+      background: var(--white); max-width: 460px; width: 100%;
+      overflow: hidden; animation: mopen 0.3s ease;
+    }
+    @keyframes mopen {
+      from { opacity: 0; transform: translateY(22px) scale(0.97); }
+      to { opacity: 1; transform: none; }
+    }
+    .modal-head {
+      background: var(--dark); padding: 1.5rem 2rem; position: relative;
+    }
+    .modal-close {
+      position: absolute; top: 0.9rem; right: 1rem; background: none;
+      border: none; color: rgba(255,255,255,0.6); font-size: 1.6rem;
+      cursor: pointer; line-height: 1; transition: color 0.2s;
+    }
+    .modal-close:hover { color: white; }
+    .modal-gname {
+      font-family: 'Cormorant Garamond', serif; font-size: 1.25rem;
+      color: var(--white); font-weight: 300; margin-bottom: 0.2rem;
+    }
+    .modal-gprice {
+      font-family: 'Dancing Script', cursive; font-size: 1.9rem; color: var(--gold);
+    }
+    .modal-body { padding: 1.6rem 2rem 2rem; }
+    .prow { margin-bottom: 1rem; }
+    .plabel {
+      font-size: 0.62rem; letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 0.2rem;
+    }
+    .pval { font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; color: var(--dark); }
+    .pix-sep { height: 1px; background: var(--border); margin: 1.2rem 0; }
+    .pkey-label {
+      font-size: 0.62rem; letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 0.4rem;
+    }
+    .pkey-box { display: flex; border: 1px solid var(--border); overflow: hidden; margin-bottom: 1.5rem; }
+    .pkey-text {
+      flex: 1; padding: 0.75rem 1rem; font-family: 'Lato', sans-serif;
+      font-size: 0.88rem; color: var(--dark); background: var(--bg);
+      border: none; outline: none;
+    }
+    .copy-btn {
+      padding: 0.75rem 1rem; background: var(--gold); border: none; color: white;
+      cursor: pointer; font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase;
+      transition: background 0.2s; white-space: nowrap;
+    }
+    .copy-btn:hover { background: var(--gold-dark); }
+    .copy-btn.ok { background: #6aab75; }
+    .qr-area { text-align: center; margin-bottom: 1.2rem; }
+    .qr-area img { width: 175px; height: 175px; border: 1px solid var(--border); padding: 6px; margin: 0 auto; }
+    .qr-area small { display: block; margin-top: 0.4rem; font-size: 0.75rem; color: var(--muted); }
+    .pix-note {
+      background: var(--gold-light); padding: 0.9rem 1.1rem;
+      font-size: 0.83rem; color: var(--muted); line-height: 1.6;
+      border-left: 3px solid var(--gold);
+    }
+
+    /* ===== RSVP ===== */
+    #rsvp {
+      position: relative;
+      background-image: url('https://images.unsplash.com/photo-1469371670807-013ccf25f16a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+      background-size: cover; background-position: center; background-attachment: fixed;
+    }
+    #rsvp::before {
+      content: ''; position: absolute; inset: 0; background: rgba(38,24,14,0.82);
+    }
+    #rsvp > * { position: relative; }
+    #rsvp .stag { color: var(--gold); }
+    #rsvp .stitle { color: var(--white); }
+    #rsvp .sscript { color: var(--gold); }
+    #rsvp .sdesc { color: rgba(255,255,255,0.65); }
+    .rsvp-form { max-width: 580px; margin: 3rem auto 0; display: grid; gap: 1rem; }
+    .frow { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .fgroup { display: flex; flex-direction: column; gap: 0.35rem; }
+    .fgroup label {
+      font-size: 0.65rem; letter-spacing: 0.22em; text-transform: uppercase;
+      color: rgba(255,255,255,0.55);
+    }
+    .fgroup input, .fgroup select, .fgroup textarea {
+      padding: 0.88rem 1rem; background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.18); color: white;
+      font-family: 'Lato', sans-serif; font-size: 0.93rem;
+      outline: none; transition: border-color 0.3s; width: 100%;
+    }
+    .fgroup input::placeholder, .fgroup textarea::placeholder { color: rgba(255,255,255,0.28); }
+    .fgroup input:focus, .fgroup select:focus, .fgroup textarea:focus { border-color: var(--gold); }
+    .fgroup select option { background: #3a3028; }
+    .fgroup textarea { resize: vertical; min-height: 95px; }
+    .rsvp-btn {
+      justify-self: center; padding: 1rem 3.2rem; background: var(--gold);
+      color: var(--white); border: none; font-family: 'Lato', sans-serif;
+      font-size: 0.75rem; letter-spacing: 0.28em; text-transform: uppercase;
+      cursor: pointer; transition: background 0.3s; margin-top: 0.5rem;
+    }
+    .rsvp-btn:hover { background: var(--gold-dark); }
+    .rsvp-ok { display: none; text-align: center; padding: 2rem; }
+    .rsvp-ok.show { display: block; }
+    .rsvp-ok h3 { font-family: 'Dancing Script', cursive; font-size: 2.6rem; color: var(--gold); margin-bottom: 1rem; }
+    .rsvp-ok p { color: rgba(255,255,255,0.65); font-size: 1rem; line-height: 1.7; }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: #1a1209; padding: 3.5rem 2rem;
+      text-align: center;
+    }
+    .foot-logo { font-family: 'Dancing Script', cursive; font-size: 2.8rem; color: var(--gold); margin-bottom: 0.7rem; }
+    .foot-date { font-family: 'Cormorant Garamond', serif; font-size: 0.95rem; color: rgba(255,255,255,0.35); letter-spacing: 0.4em; margin-bottom: 2rem; }
+    .foot-nav { display: flex; justify-content: center; gap: 2rem; list-style: none; margin-bottom: 2rem; flex-wrap: wrap; }
+    .foot-nav a { color: rgba(255,255,255,0.35); font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; transition: color 0.2s; }
+    .foot-nav a:hover { color: var(--gold); }
+    .foot-line { width: 50px; height: 1px; background: rgba(255,255,255,0.1); margin: 0 auto 1.5rem; }
+    .foot-copy { font-size: 0.72rem; color: rgba(255,255,255,0.18); }
+
+    /* Back to top */
+    .back-top {
+      position: fixed; bottom: 2rem; right: 2rem; width: 44px; height: 44px;
+      background: var(--gold); color: white; border: none; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; transform: translateY(12px); transition: all 0.3s; z-index: 998;
+      font-size: 1.1rem;
+    }
+    .back-top.vis { opacity: 1; transform: translateY(0); }
+    .back-top:hover { background: var(--gold-dark); }
+
+    /* Fade-up animation */
+    .fu { opacity: 0; transform: translateY(28px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .fu.vis { opacity: 1; transform: none; }
+    .fu-d1 { transition-delay: 0.1s; }
+    .fu-d2 { transition-delay: 0.2s; }
+    .fu-d3 { transition-delay: 0.3s; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 900px) {
+      .story-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .story-img-wrap img { height: 380px; }
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .gitem.wide { grid-column: span 1; }
+      .gitem.tall { grid-row: span 1; }
+      .timeline::before { left: 1rem; }
+      .titem, .titem:nth-child(even) { padding-left: 3rem; padding-right: 0; justify-content: flex-start; }
+      .tdot { left: 1rem; }
+      .tcontent, .titem:nth-child(even) .tcontent { text-align: left; max-width: 100%; }
+      .frow { grid-template-columns: 1fr; }
+      .csep { display: none; }
+    }
+    @media (max-width: 520px) {
+      .gallery-grid { grid-template-columns: 1fr; }
+      .gifts-grid { grid-template-columns: 1fr; }
+      .hero { background-attachment: scroll; }
+      #rsvp { background-attachment: scroll; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAVIGATION ===== -->
+  <nav id="mainNav">
+    <a href="#inicio" class="nav-logo">V &amp; G</a>
+    <ul class="nav-links">
+      <li><a href="#historia">Nossa História</a></li>
+      <li><a href="#detalhes">Detalhes</a></li>
+      <li><a href="#galeria">Galeria</a></li>
+      <li><a href="#presentes">Presentes</a></li>
+      <li><a href="#rsvp">Confirmar</a></li>
+    </ul>
+    <button class="hamburger" id="hambBtn" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="mobile-close" id="menuClose">✕</button>
+    <a href="#historia" class="menu-link">Nossa História</a>
+    <a href="#detalhes" class="menu-link">Detalhes</a>
+    <a href="#galeria" class="menu-link">Galeria</a>
+    <a href="#presentes" class="menu-link">Presentes</a>
+    <a href="#rsvp" class="menu-link">Confirmar</a>
+  </div>
+
+  <!-- ===== HERO ===== -->
+  <section id="inicio" class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <p class="hero-tag">Vamos nos Casar</p>
+      <h1 class="hero-names">
+        Vanessa
+        <span class="hero-amp">&amp;</span>
+        Gregory
+      </h1>
+      <p class="hero-date">19 · 09 · 2026 &nbsp;—&nbsp; São Paulo</p>
+      <div class="hero-line"></div>
+      <a href="#historia" class="hero-btn">Conheça Nossa História</a>
+    </div>
+    <div class="hero-scroll">
+      <span>Rolar</span>
+      <div class="arrow-down"></div>
+    </div>
+  </section>
+
+  <!-- ===== COUNTDOWN ===== -->
+  <div class="countdown-wrap">
+    <p class="countdown-tag">Contagem Regressiva para o Grande Dia</p>
+    <div class="countdown-grid">
+      <div class="citem">
+        <span class="cnum" id="cd-days">000</span>
+        <span class="clabel">Dias</span>
+      </div>
+      <div class="csep">:</div>
+      <div class="citem">
+        <span class="cnum" id="cd-hours">00</span>
+        <span class="clabel">Horas</span>
+      </div>
+      <div class="csep">:</div>
+      <div class="citem">
+        <span class="cnum" id="cd-mins">00</span>
+        <span class="clabel">Minutos</span>
+      </div>
+      <div class="csep">:</div>
+      <div class="citem">
+        <span class="cnum" id="cd-secs">00</span>
+        <span class="clabel">Segundos</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== NOSSA HISTÓRIA ===== -->
+  <section id="historia" class="section section-bg-light">
+    <span class="stag fu">Sobre Nós</span>
+    <h2 class="stitle fu fu-d1">Nossa História de Amor</h2>
+    <div class="sdivider"></div>
+
+    <div class="story-grid">
+      <div class="story-img-wrap fu">
+        <img src="https://images.unsplash.com/photo-1529636798458-92182e662485?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Vanessa e Gregory" loading="lazy">
+        <div class="story-frame"></div>
+      </div>
+      <div class="story-text fu fu-d2">
+        <h3>Uma História Escrita nas Estrelas</h3>
+        <p>
+          Tudo começou numa tarde ensolarada de outubro de 2020, quando nossos caminhos se cruzaram por acaso em um café no centro da cidade. Um olhar, um sorriso tímido e uma conversa que durou horas — era como se nos conhecêssemos há uma vida inteira.
+        </p>
+        <p>
+          Nos meses que se seguiram, cada encontro nos revelava o quanto estávamos destinados a estar juntos. Compartilhamos sonhos, viagens e descobertas que moldaram quem somos hoje como casal.
+        </p>
+        <p>
+          Em dezembro de 2024, sob um céu repleto de estrelas, Gregory pediu Vanessa em casamento. Com os olhos marejados e o coração transbordando, ela disse sim — e desde então, planejamos juntos o dia mais especial de nossas vidas.
+        </p>
+        <p class="story-sig">Com amor, Vanessa &amp; Gregory ♡</p>
+      </div>
+    </div>
+
+    <!-- Timeline -->
+    <div class="timeline">
+      <div class="titem fu">
+        <div class="tdot"></div>
+        <div class="tcontent">
+          <p class="tyear">Outubro de 2020</p>
+          <p class="tdesc">Nosso primeiro encontro inesperado no Café do Centro.</p>
+        </div>
+      </div>
+      <div class="titem fu fu-d1">
+        <div class="tdot"></div>
+        <div class="tcontent">
+          <p class="tyear">Fevereiro de 2021</p>
+          <p class="tdesc">Primeira viagem juntos — a Florianópolis, onde oficializamos o namoro.</p>
+        </div>
+      </div>
+      <div class="titem fu fu-d2">
+        <div class="tdot"></div>
+        <div class="tcontent">
+          <p class="tyear">Julho de 2023</p>
+          <p class="tdesc">Nos mudamos juntos para o nosso primeiro apartamento.</p>
+        </div>
+      </div>
+      <div class="titem fu fu-d3">
+        <div class="tdot"></div>
+        <div class="tcontent">
+          <p class="tyear">Dezembro de 2024</p>
+          <p class="tdesc">O pedido de casamento mais emocionante sob as estrelas de Campos do Jordão.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== DETALHES DO EVENTO ===== -->
+  <section id="detalhes" class="section section-bg-cream">
+    <span class="stag fu">O Grande Dia</span>
+    <h2 class="stitle fu fu-d1">Detalhes do Evento</h2>
+    <div class="sdivider"></div>
+    <p class="sdesc fu fu-d2">Será uma celebração íntima e cheia de amor. Contamos com a sua presença para tornar este dia ainda mais especial.</p>
+
+    <div class="details-grid">
+      <div class="dcard fu">
+        <div class="dicon">⛪</div>
+        <p class="dtype">Cerimônia</p>
+        <h3 class="dtitle">Igreja Nossa Senhora das Graças</h3>
+        <div class="dinfo">
+          <p><strong>Data:</strong> 19 de Setembro de 2026</p>
+          <p><strong>Horário:</strong> 16h00</p>
+          <p><strong>Endereço:</strong> Rua das Flores, 250<br>Jardins – São Paulo, SP</p>
+        </div>
+        <a href="#" class="dlink">Ver no Mapa →</a>
+      </div>
+      <div class="dcard fu fu-d1">
+        <div class="dicon">🥂</div>
+        <p class="dtype">Recepção</p>
+        <h3 class="dtitle">Espaço Villa Rosas</h3>
+        <div class="dinfo">
+          <p><strong>Data:</strong> 19 de Setembro de 2026</p>
+          <p><strong>Horário:</strong> A partir das 18h30</p>
+          <p><strong>Endereço:</strong> Av. Paulista, 1500<br>Bela Vista – São Paulo, SP</p>
+        </div>
+        <a href="#" class="dlink">Ver no Mapa →</a>
+      </div>
+    </div>
+
+    <!-- Dress Code -->
+    <div class="dress-box fu">
+      <h3 class="dress-title">Dress Code</h3>
+      <div class="sdivider"></div>
+      <div class="swatches">
+        <div class="swatch" style="background:#d4c5b0;" title="Champagne"></div>
+        <div class="swatch" style="background:#c9b99a;" title="Nude"></div>
+        <div class="swatch" style="background:#b5a085;" title="Areia"></div>
+        <div class="swatch" style="background:#8b7355;" title="Caramelo"></div>
+        <div class="swatch" style="background:#c8b8c8;" title="Lilás"></div>
+        <div class="swatch" style="background:#a8b8a8;" title="Sálvia"></div>
+        <div class="swatch" style="background:#4a4035;" title="Escuro"></div>
+      </div>
+      <p class="dress-note">
+        Traje a rigor para os convidados. Pedimos gentilmente que as senhoras <strong>evitem branco, off-white e preto</strong>.<br>
+        Tons terrosos, nude, lilás e verde sálvia serão muito bem-vindos. ♡
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== GALERIA ===== -->
+  <section id="galeria" class="section section-bg-light">
+    <span class="stag fu">Momentos</span>
+    <h2 class="stitle fu fu-d1">Nossa Galeria</h2>
+    <div class="sdivider"></div>
+    <p class="sdesc fu fu-d2">Cada foto guarda uma lembrança que nos faz sorrir. Aqui estão alguns dos nossos momentos favoritos juntos.</p>
+
+    <div class="gallery-grid fu">
+      <div class="gitem wide" data-src="https://images.unsplash.com/photo-1532712938310-34cb3982ef74?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80">
+        <img src="https://images.unsplash.com/photo-1532712938310-34cb3982ef74?ixlib=rb-4.0.3&auto=format&fit=crop&w=900&q=80" alt="Casal" loading="lazy">
+        <div class="gitem-overlay"><span>⊕</span></div>
+      </div>
+      <div class="gitem tall" data-src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80">
+        <img src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Buquê" loading="lazy">
+        <div class="gitem-overlay"><span>⊕</span></div>
+      </div>
+      <div class="gitem" data-src="https://images.unsplash.com/photo-1606800052052-a08af7148866?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80">
+        <img src="https://images.unsplash.com/photo-1606800052052-a08af7148866?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Alianças" loading="lazy">
+        <div class="gitem-overlay"><span>⊕</span></div>
+      </div>
+      <div class="gitem" data-src="https://images.unsplash.com/photo-1542826438-bd32f43d626f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80">
+        <img src="https://images.unsplash.com/photo-1542826438-bd32f43d626f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Bolo" loading="lazy">
+        <div class="gitem-overlay"><span>⊕</span></div>
+      </div>
+      <div class="gitem" data-src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?ixlib=rb-4.0.3&auto=format&fit=crop&w=900&q=80">
+        <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Salão" loading="lazy">
+        <div class="gitem-overlay"><span>⊕</span></div>
+      </div>
+      <div class="gitem" data-src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=900&q=80">
+        <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Casal dançando" loading="lazy">
+        <div class="gitem-overlay"><span>⊕</span></div>
+      </div>
+      <div class="gitem wide" data-src="https://images.unsplash.com/photo-1583939411023-14783179e581?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80">
+        <img src="https://images.unsplash.com/photo-1583939411023-14783179e581?ixlib=rb-4.0.3&auto=format&fit=crop&w=900&q=80" alt="Mesa decorada" loading="lazy">
+        <div class="gitem-overlay"><span>⊕</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <button class="lb-close" id="lbClose">✕</button>
+    <button class="lb-nav lb-prev" id="lbPrev">&#8249;</button>
+    <img id="lbImg" src="" alt="">
+    <button class="lb-nav lb-next" id="lbNext">&#8250;</button>
+  </div>
+
+  <!-- ===== LISTA DE PRESENTES ===== -->
+  <section id="presentes" class="section section-bg-cream">
+    <span class="stag fu">Lista de Presentes</span>
+    <h2 class="stitle fu fu-d1">Presenteie-nos com Amor</h2>
+    <div class="sdivider"></div>
+    <p class="sdesc fu fu-d2">
+      Sua presença já é o nosso maior presente! Mas se desejar nos presentear, preparamos uma lista de itens para o nosso novo lar. O pagamento é feito de forma simples e segura via <strong>PIX</strong>.
+    </p>
+
+    <div class="gifts-filter fu">
+      <button class="fbtn active" data-filter="todos">Todos</button>
+      <button class="fbtn" data-filter="cozinha">Cozinha</button>
+      <button class="fbtn" data-filter="quarto">Quarto</button>
+      <button class="fbtn" data-filter="sala">Sala</button>
+      <button class="fbtn" data-filter="banho">Banho</button>
+      <button class="fbtn" data-filter="experiencia">Experiências</button>
+    </div>
+
+    <div class="gifts-grid" id="giftsGrid"></div>
+  </section>
+
+  <!-- PIX Modal -->
+  <div class="modal-overlay" id="pixModal">
+    <div class="modal">
+      <div class="modal-head">
+        <button class="modal-close" id="modalClose">✕</button>
+        <p class="modal-gname" id="mGiftName">Presente</p>
+        <p class="modal-gprice" id="mGiftPrice">R$ 0,00</p>
+      </div>
+      <div class="modal-body">
+        <div class="prow">
+          <p class="plabel">Beneficiário</p>
+          <p class="pval">Vanessa Silva</p>
+        </div>
+        <div class="prow">
+          <p class="plabel">Tipo de Chave PIX</p>
+          <p class="pval">E-mail</p>
+        </div>
+        <div class="pix-sep"></div>
+        <p class="pkey-label">Chave PIX — Copie e cole no seu banco</p>
+        <div class="pkey-box">
+          <input class="pkey-text" id="pixKeyInput" type="text" value="vanessa.casamento@gmail.com" readonly>
+          <button class="copy-btn" id="copyBtn">Copiar</button>
+        </div>
+        <div class="qr-area">
+          <img id="qrImg" src="" alt="QR Code PIX">
+          <small>Aponte a câmera do seu banco para o QR Code</small>
+        </div>
+        <div class="pix-note">
+          📋 Após realizar o pagamento, guarde o comprovante. Em caso de dúvidas, entre em contato pelo WhatsApp <strong>(11) 99999-9999</strong>.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== RSVP ===== -->
+  <section id="rsvp" class="section">
+    <span class="stag">Confirmação</span>
+    <h2 class="stitle">Confirme sua Presença</h2>
+    <div class="sdivider"></div>
+    <p class="sdesc">
+      Para que possamos planejar tudo com carinho, pedimos que confirme sua presença até o dia <strong>19 de agosto de 2026</strong>.
+    </p>
+
+    <form class="rsvp-form" id="rsvpForm" novalidate>
+      <div class="frow">
+        <div class="fgroup">
+          <label for="rName">Nome completo *</label>
+          <input type="text" id="rName" placeholder="Seu nome" required>
+        </div>
+        <div class="fgroup">
+          <label for="rEmail">E-mail *</label>
+          <input type="email" id="rEmail" placeholder="seu@email.com" required>
+        </div>
+      </div>
+      <div class="frow">
+        <div class="fgroup">
+          <label for="rPhone">WhatsApp</label>
+          <input type="tel" id="rPhone" placeholder="(11) 99999-9999">
+        </div>
+        <div class="fgroup">
+          <label for="rAttend">Confirmação *</label>
+          <select id="rAttend" required>
+            <option value="">Selecione...</option>
+            <option value="sim">✓ Sim, estarei presente!</option>
+            <option value="talvez">? Ainda não sei</option>
+            <option value="nao">✗ Não poderei ir</option>
+          </select>
+        </div>
+      </div>
+      <div class="frow">
+        <div class="fgroup">
+          <label for="rGuests">Número de acompanhantes</label>
+          <select id="rGuests">
+            <option value="0">Apenas eu</option>
+            <option value="1">+1 acompanhante</option>
+            <option value="2">+2 acompanhantes</option>
+            <option value="3">+3 ou mais</option>
+          </select>
+        </div>
+        <div class="fgroup">
+          <label for="rDiet">Restrição alimentar</label>
+          <input type="text" id="rDiet" placeholder="Ex: vegetariano, sem glúten...">
+        </div>
+      </div>
+      <div class="fgroup">
+        <label for="rMsg">Deixe uma mensagem (opcional)</label>
+        <textarea id="rMsg" placeholder="Escreva sua mensagem para os noivos..."></textarea>
+      </div>
+      <button type="submit" class="rsvp-btn">Confirmar Presença</button>
+    </form>
+
+    <div class="rsvp-ok" id="rsvpOk">
+      <h3>Uhuuu! 🎉</h3>
+      <p>Sua confirmação foi registrada com sucesso!<br>
+      Mal podemos esperar para celebrar esse dia tão especial com você. ♡</p>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="foot-logo">Vanessa &amp; Gregory</div>
+    <p class="foot-date">19 · 09 · 2026</p>
+    <ul class="foot-nav">
+      <li><a href="#historia">Nossa História</a></li>
+      <li><a href="#detalhes">Detalhes</a></li>
+      <li><a href="#galeria">Galeria</a></li>
+      <li><a href="#presentes">Presentes</a></li>
+      <li><a href="#rsvp">Confirmar</a></li>
+    </ul>
+    <div class="foot-line"></div>
+    <p class="foot-copy">Feito com ♡ para o dia mais especial das nossas vidas</p>
+  </footer>
+
+  <!-- Back to top -->
+  <button class="back-top" id="backTop" aria-label="Voltar ao topo">↑</button>
+
+  <script>
+    /* ===== GIFTS DATA ===== */
+    const gifts = [
+      { id: 1, name: "Jogo de Jantar 12 Peças", cat: "cozinha", desc: "Conjunto completo de pratos, tigelas e xícaras de porcelana importada.", price: 280, img: "https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=420&q=80", gifted: false },
+      { id: 2, name: "Jogo de Cama Queen", cat: "quarto", desc: "Lençol, fronhas e capa de edredom em algodão egípcio 400 fios.", price: 320, img: "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=420&q=80", gifted: false },
+      { id: 3, name: "Cafeteira Expresso", cat: "cozinha", desc: "Cafeteira automática com moedor integrado e vaporizador de leite.", price: 890, img: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=420&q=80", gifted: false },
+      { id: 4, name: "Airfryer Digital 5L", cat: "cozinha", desc: "Fritadeira sem óleo com painel digital e 10 funções pré-programadas.", price: 450, img: "https://images.unsplash.com/photo-1585515320310-259814833e62?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=420&q=80", gifted: true },
+      { id: 5, name: "Conjunto de Panelas", cat: "cozinha", desc: "Kit com 5 panelas antiaderentes de aço inox com cabo ergonômico.", price: 380, img: "https://images.unsplash.com/photo-1584568694244-14fbdf83bd30?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=420&q=80", gifted: false },
+      { id: 6, name: "Smart TV 55\" 4K", cat: "sala", desc: "Televisão LED 4K Ultra HD com Android TV, Wi-Fi e Bluetooth.", price: 2200, img: "https://images.unsplash.com/photo-1593305841991-05c297ba4575?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=420&q=80", gifted: false },
+      { id: 7, name: "Jogo de Toalhas 8 Peças", cat: "banho", desc: "Toalhas felpudas de algodão premium, macias e de alta absorção.", price: 140, img: "https://images.unsplash.com/photo-1563453392212-326f5e854473?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=420&q=80", gifted: false },
+      { id: 8, name: "Liquidificador Premium", cat: "cozinha", desc: "Liquidificador de alta potência 1200W com jarra de vidro resistente.", price: 230, img: "https://images.unsplash.com/photo-1570222094114-d054a817e56b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=420&q=80", gifted: false },
+      { id: 9, name: "Aspirador Robô", cat: "sala", desc: "Aspirador inteligente com mapeamento por laser e controle por app.", price: 1200, img: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=420&q=80", gifted: false },
+      { id: 10, name: "Churrasqueira Elétrica", cat: "cozinha", desc: "Churrasqueira elétrica com tampa, grelhas removíveis e bandeja coletora.", price: 420, img: "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=420&q=80", gifted: false },
+      { id: 11, name: "Lua de Mel em Paris", cat: "experiencia", desc: "Contribua para realizarmos nossa tão sonhada viagem a Paris. ✈️", price: 500, img: "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=420&q=80", gifted: false },
+      { id: 12, name: "Seleção de Vinhos", cat: "experiencia", desc: "Caixa especial com 6 rótulos de vinhos nacionais e importados.", price: 320, img: "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=420&q=80", gifted: true },
+    ];
+
+    const PIX_KEY = "vanessa.casamento@gmail.com";
+
+    /* ===== RENDER GIFTS ===== */
+    function formatPrice(v) {
+      return "R$ " + v.toLocaleString("pt-BR", { minimumFractionDigits: 2 });
+    }
+
+    function renderGifts(filter) {
+      const grid = document.getElementById("giftsGrid");
+      const filtered = filter === "todos" ? gifts : gifts.filter(g => g.cat === filter);
+      grid.innerHTML = filtered.map(g => `
+        <div class="gcard ${g.gifted ? "gifted" : ""} fu" data-cat="${g.cat}">
+          ${g.gifted ? '<span class="gcard-badge">✓ Presenteado</span>' : ""}
+          <div class="gcard-img">
+            <img src="${g.img}" alt="${g.name}" loading="lazy">
+          </div>
+          <div class="gcard-body">
+            <p class="gcard-cat">${g.cat}</p>
+            <h3 class="gcard-name">${g.name}</h3>
+            <p class="gcard-desc">${g.desc}</p>
+            <div class="gcard-foot">
+              <span class="gcard-price">${formatPrice(g.price)}</span>
+              <button class="gcard-btn" ${g.gifted ? "disabled" : ""} onclick="openPix(${g.id})">
+                ${g.gifted ? "Presenteado" : "Presentear"}
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join("");
+
+      // Trigger fade-up for newly rendered cards
+      requestAnimationFrame(() => {
+        grid.querySelectorAll(".fu").forEach((el, i) => {
+          setTimeout(() => el.classList.add("vis"), i * 60);
+        });
+      });
+    }
+
+    /* ===== FILTER BUTTONS ===== */
+    document.querySelectorAll(".fbtn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".fbtn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderGifts(btn.dataset.filter);
+      });
+    });
+
+    /* ===== PIX MODAL ===== */
+    function openPix(id) {
+      const g = gifts.find(x => x.id === id);
+      if (!g) return;
+      document.getElementById("mGiftName").textContent = g.name;
+      document.getElementById("mGiftPrice").textContent = formatPrice(g.price);
+      document.getElementById("pixKeyInput").value = PIX_KEY;
+      document.getElementById("copyBtn").textContent = "Copiar";
+      document.getElementById("copyBtn").classList.remove("ok");
+      const qrData = encodeURIComponent(PIX_KEY + " - " + g.name + " - " + formatPrice(g.price));
+      document.getElementById("qrImg").src = `https://api.qrserver.com/v1/create-qr-code/?size=175x175&data=${qrData}&bgcolor=fdf8f2&color=3a3028`;
+      document.getElementById("pixModal").classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    document.getElementById("modalClose").addEventListener("click", closePix);
+    document.getElementById("pixModal").addEventListener("click", e => {
+      if (e.target === document.getElementById("pixModal")) closePix();
+    });
+    function closePix() {
+      document.getElementById("pixModal").classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    document.getElementById("copyBtn").addEventListener("click", () => {
+      const val = document.getElementById("pixKeyInput").value;
+      navigator.clipboard.writeText(val).then(() => {
+        const btn = document.getElementById("copyBtn");
+        btn.textContent = "Copiado!";
+        btn.classList.add("ok");
+        setTimeout(() => { btn.textContent = "Copiar"; btn.classList.remove("ok"); }, 2500);
+      }).catch(() => {
+        document.getElementById("pixKeyInput").select();
+        document.execCommand("copy");
+      });
+    });
+
+    /* ===== LIGHTBOX ===== */
+    const galleryImgs = Array.from(document.querySelectorAll(".gitem"));
+    let lbIndex = 0;
+
+    galleryImgs.forEach((item, i) => {
+      item.addEventListener("click", () => {
+        lbIndex = i;
+        openLightbox();
+      });
+    });
+
+    function openLightbox() {
+      const src = galleryImgs[lbIndex].dataset.src;
+      document.getElementById("lbImg").src = src;
+      document.getElementById("lightbox").classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    document.getElementById("lbClose").addEventListener("click", closeLb);
+    document.getElementById("lightbox").addEventListener("click", e => {
+      if (e.target === document.getElementById("lightbox")) closeLb();
+    });
+    document.getElementById("lbPrev").addEventListener("click", () => {
+      lbIndex = (lbIndex - 1 + galleryImgs.length) % galleryImgs.length;
+      openLightbox();
+    });
+    document.getElementById("lbNext").addEventListener("click", () => {
+      lbIndex = (lbIndex + 1) % galleryImgs.length;
+      openLightbox();
+    });
+    function closeLb() {
+      document.getElementById("lightbox").classList.remove("open");
+      document.body.style.overflow = "";
+    }
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") { closeLb(); closePix(); closeMobile(); }
+      if (e.key === "ArrowLeft") document.getElementById("lbPrev").click();
+      if (e.key === "ArrowRight") document.getElementById("lbNext").click();
+    });
+
+    /* ===== COUNTDOWN ===== */
+    function updateCountdown() {
+      const target = new Date("2026-09-19T16:00:00-03:00");
+      const now = new Date();
+      const diff = target - now;
+      if (diff <= 0) {
+        document.getElementById("cd-days").textContent = "00";
+        document.getElementById("cd-hours").textContent = "00";
+        document.getElementById("cd-mins").textContent = "00";
+        document.getElementById("cd-secs").textContent = "00";
+        return;
+      }
+      const days = Math.floor(diff / 86400000);
+      const hours = Math.floor((diff % 86400000) / 3600000);
+      const mins = Math.floor((diff % 3600000) / 60000);
+      const secs = Math.floor((diff % 60000) / 1000);
+      document.getElementById("cd-days").textContent = String(days).padStart(3, "0");
+      document.getElementById("cd-hours").textContent = String(hours).padStart(2, "0");
+      document.getElementById("cd-mins").textContent = String(mins).padStart(2, "0");
+      document.getElementById("cd-secs").textContent = String(secs).padStart(2, "0");
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    /* ===== NAVIGATION ===== */
+    const nav = document.getElementById("mainNav");
+    window.addEventListener("scroll", () => {
+      nav.classList.toggle("scrolled", window.scrollY > 60);
+      document.getElementById("backTop").classList.toggle("vis", window.scrollY > 400);
+    });
+
+    /* Mobile menu */
+    document.getElementById("hambBtn").addEventListener("click", () => {
+      document.getElementById("mobileMenu").classList.add("open");
+      document.body.style.overflow = "hidden";
+    });
+    document.getElementById("menuClose").addEventListener("click", closeMobile);
+    document.querySelectorAll(".menu-link").forEach(a => a.addEventListener("click", closeMobile));
+    function closeMobile() {
+      document.getElementById("mobileMenu").classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    /* Back to top */
+    document.getElementById("backTop").addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+    /* ===== SCROLL ANIMATIONS ===== */
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add("vis"); });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".fu").forEach(el => observer.observe(el));
+
+    /* ===== RSVP FORM ===== */
+    document.getElementById("rsvpForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const name = document.getElementById("rName").value.trim();
+      const email = document.getElementById("rEmail").value.trim();
+      const attend = document.getElementById("rAttend").value;
+      if (!name || !email || !attend) {
+        alert("Por favor, preencha os campos obrigatórios: Nome, E-mail e Confirmação.");
+        return;
+      }
+      document.getElementById("rsvpForm").style.display = "none";
+      document.getElementById("rsvpOk").classList.add("show");
+    });
+
+    /* ===== INIT ===== */
+    renderGifts("todos");
+  </script>
+</body>
+</html>
